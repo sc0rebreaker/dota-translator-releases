@@ -119,11 +119,7 @@
   .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0; }
   .compare:focus-within .handle::after { outline: 3px solid rgba(240, 180, 76, 0.45); }
   .caption { margin-top: 12px; color: var(--faint); font-size: 14px; text-align: center; }
-  /* Which language the hero's chat is in: the app's own three choices, under
-     the app's own words for them ("Your teammates write"). Each is the same
-     scene with every line in it what the translator really answered; the
-     headline's language word follows. Without script it is Russian. */
-  h1 b { font-weight: inherit; }
+  /* Language examples for the translation demo. */
   .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
   .langs-l { color: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   .seg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--panel); }
@@ -282,25 +278,25 @@
 <script src="analytics.js?v=20261122-labels" defer></script>
 
 <title>Dota Translator | Live Dota 2 Chat Translation</title>
-<meta name="description" content="Translate Russian, Spanish and Chinese Dota 2 chat into English. Reply with Ctrl+Enter using the Windows overlay. Hosted translation, no API key needed.">
+<meta name="description" content="Automatically translate incoming Dota 2 chat from any language into English. Reply with Ctrl+Enter using the Windows overlay. No API key needed.">
 <link rel="canonical" href="https://dotatranslator.live/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dota Translator">
 <meta property="og:title" content="Dota Translator | Live Dota 2 Chat Translation">
-<meta property="og:description" content="Translate Russian, Spanish and Chinese Dota 2 chat into English. Reply with Ctrl+Enter using the Windows overlay. Hosted translation, no API key needed.">
+<meta property="og:description" content="Automatically translate incoming Dota 2 chat from any language into English. Reply with Ctrl+Enter using the Windows overlay. No API key needed.">
 <meta property="og:url" content="https://dotatranslator.live/">
 <meta property="og:image" content="https://dotatranslator.live/logo-512.webp">
 <meta property="og:image:alt" content="Dota Translator logo">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dota Translator | Live Dota 2 Chat Translation">
-<meta name="twitter:description" content="Translate Russian, Spanish and Chinese Dota 2 chat into English. Reply with Ctrl+Enter using the Windows overlay. Hosted translation, no API key needed.">
+<meta name="twitter:description" content="Automatically translate incoming Dota 2 chat from any language into English. Reply with Ctrl+Enter using the Windows overlay. No API key needed.">
 <meta name="twitter:image" content="https://dotatranslator.live/logo-512.webp">
 <link rel="alternate" hreflang="en" href="https://dotatranslator.live/">
 <link rel="alternate" hreflang="ru" href="https://dotatranslator.live/ru/">
 <link rel="alternate" hreflang="x-default" href="https://dotatranslator.live/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dotatranslator.live/#website", "url": "https://dotatranslator.live/", "name": "Dota Translator", "inLanguage": ["en", "ru"]}, {"@type": "WebPage", "@id": "https://dotatranslator.live/#webpage", "url": "https://dotatranslator.live/", "name": "Dota Translator | Live Dota 2 Chat Translation", "description": "Translate Russian, Spanish and Chinese Dota 2 chat into English. Reply with Ctrl+Enter using the Windows overlay. Hosted translation, no API key needed.", "inLanguage": "en", "isPartOf": {"@id": "https://dotatranslator.live/#website"}}, {"@type": "SoftwareApplication", "name": "Dota Translator", "url": "https://dotatranslator.live/", "operatingSystem": "Windows", "applicationCategory": "GameApplication", "description": "Translate Russian, Spanish and Chinese Dota 2 chat into English. Reply with Ctrl+Enter using the Windows overlay. Hosted translation, no API key needed.", "image": "https://dotatranslator.live/logo-512.webp", "downloadUrl": "https://dotatranslator.live/download.html", "offers": {"@type": "Offer", "price": "2.50", "priceCurrency": "EUR", "url": "https://dotatranslator.live/#faq"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dotatranslator.live/#website", "url": "https://dotatranslator.live/", "name": "Dota Translator", "inLanguage": ["en", "ru"]}, {"@type": "WebPage", "@id": "https://dotatranslator.live/#webpage", "url": "https://dotatranslator.live/", "name": "Dota Translator | Live Dota 2 Chat Translation", "description": "Automatically translate incoming Dota 2 chat from any language into English. Reply with Ctrl+Enter using the Windows overlay. No API key needed.", "inLanguage": "en", "isPartOf": {"@id": "https://dotatranslator.live/#website"}}, {"@type": "SoftwareApplication", "name": "Dota Translator", "url": "https://dotatranslator.live/", "operatingSystem": "Windows", "applicationCategory": "GameApplication", "description": "Automatically translate incoming Dota 2 chat from any language into English. Reply with Ctrl+Enter using the Windows overlay. No API key needed.", "image": "https://dotatranslator.live/logo-512.webp", "downloadUrl": "https://dotatranslator.live/download.html", "offers": {"@type": "Offer", "price": "2.50", "priceCurrency": "EUR", "url": "https://dotatranslator.live/#faq"}}]}</script>
 </head>
 <body>
 
@@ -321,8 +317,8 @@
   <div class="wrap">
     <div>
       <a class="lang-m" href="ru/" hreflang="ru" lang="ru">Русская версия &rarr;</a>
-      <h1>They type <b id="theirs">Russian</b>.<br> You read <span>English.</span></h1>
-      <p class="sub">Dota Translator puts Russian, Spanish and Chinese Dota 2 chat into English above the game’s own chat. Press Ctrl+Enter when you want to send a translated reply.</p>
+      <h1>Read Dota chat<br> <span>in English.</span></h1>
+      <p class="sub">Dota Translator automatically translates incoming Dota 2 chat into English, whatever language your teammates type. Translations appear above the game’s chat with no language setup needed.</p>
       <div class="cta">
         <a class="btn solid big" href="download.html">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2V3zM5 18h14v2H5v-2z"/></svg>
@@ -331,12 +327,12 @@
         <a class="btn big" href="#how">See how it works &darr;</a>
       </div>
       <p class="needs">Windows, 80 MB. Try it free for 3 days, then &euro;2.50/month with a subscription. Sign in with an email code. No API key needed.</p>
-      <p class="proofline"><b>Russian, Spanish, Chinese</b> - both ways &middot; <b>~2s</b> to English &middot; <b>Dota's own feed</b></p>
+      <p class="proofline"><b>Auto-detects incoming chat</b> &middot; <b>~2s</b> to English &middot; <b>Dota's own feed</b></p>
     </div>
 
     <div>
-      <div class="langs" role="group" aria-label="The language your teammates write">
-        <span class="langs-l">Your teammates write</span>
+      <div class="langs" role="group" aria-label="Chat examples by language">
+        <span class="langs-l">Example chat</span>
         <span class="seg">
           <button type="button" data-lang="ru" aria-pressed="true">Russian <small>EU</small></button>
           <button type="button" data-lang="es" aria-pressed="false">Spanish <small>US</small></button>
@@ -409,8 +405,8 @@
         <input type="range" min="0" max="100" value="34" aria-label="Drag to compare the chat without and with the translator">
       </div>
       <script>
-        // The three languages: the scene, and the headline's word, follow the
-        // tab. The same players (and portraits) in each; only the words change.
+        // The example scene follows the selected language tab.
+        // The same players and portraits appear in each example.
         // Run here, as soon as the tabs exist, so the page OPENS on the right
         // one. That first choice is a guess from the visitor's time zone (the
         // browser's own setting; nothing is sent anywhere - the user asked for
@@ -419,11 +415,9 @@
         // where it is Chinese; everybody else sees Russian. A click always wins.
         {
           const box = document.getElementById('compare');
-          const word = document.getElementById('theirs');
           const tabs = [...document.querySelectorAll('.seg button')];
           const pick = (tab) => {
             box.dataset.lang = tab.dataset.lang;
-            word.textContent = tab.firstChild.textContent.trim();
             for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
           };
           for (const tab of tabs) tab.addEventListener('click', () => pick(tab));
@@ -435,7 +429,7 @@
           if (first && first !== tabs[0]) pick(first);
         }
       </script>
-      <p class="caption">Drag the handle. The app asks the same thing - which language your teammates write - the first time it starts.</p>
+      <p class="caption">Pick an example and drag the handle to see the automatic English translation.</p>
     </div>
   </div>
 </header>
@@ -443,7 +437,7 @@
 <section class="center" id="back">
   <div class="wrap">
     <h2>And now you can <span>answer</span></h2>
-    <p class="lede">Type in Dota's own chat, the way you always do, and press <b>Ctrl+Enter</b> instead of Enter - it goes to the chat you had open, team or all. The chat closes at once, so you keep playing, and about a second later it is said - in their language: Russian, Spanish or Chinese. Plain Enter still sends exactly what you typed.</p>
+    <p class="lede">Type in Dota’s chat and press <b>Ctrl+Enter</b> to send your reply in the language you selected in the app. It goes to whichever chat you opened, team or all. Plain Enter sends exactly what you typed.</p>
     <div class="shots">
       <figure class="shot">
         <div class="frame">
@@ -457,7 +451,7 @@
           </div>
           <span class="tagline l">English &rarr; Russian</span>
         </div>
-        <figcaption><b>You type English, they read Russian.</b> Or Spanish, or Chinese: tell the app once which one your team writes, and from then on it follows what it sees in their chat.<span class="ex">buy wards please &rarr; <b>купите варды плз</b><br>hi guys, good luck &rarr; <b lang="es">hola gente, buena suerte</b><br>go rosh after this fight &rarr; <b lang="zh-Hans">打完这波去打肉山</b></span></figcaption>
+        <figcaption><b>Reply in the language you choose.</b> Here are examples of English messages translated into Russian, Spanish, and Chinese.<span class="ex">buy wards please &rarr; <b>купите варды плз</b><br>hi guys, good luck &rarr; <b lang="es">hola gente, buena suerte</b><br>go rosh after this fight &rarr; <b lang="zh-Hans">打完这波去打肉山</b></span></figcaption>
       </figure>
       <figure class="shot">
         <div class="frame">
@@ -471,7 +465,7 @@
           </div>
           <span class="tagline l">Russian &rarr; English</span>
         </div>
-        <figcaption><b>Or the other way round.</b> One outgoing-language setting: for the player who types Russian, Spanish or Chinese and wants the rest of the team to understand.<span class="ex">иду топ, помогите &rarr; <b>going top, help</b><br><span lang="es">compren wards porfa</span> &rarr; <b>buy wards pls</b><br><span lang="zh-Hans">买个眼吧</span> &rarr; <b>buy wards</b></span></figcaption>
+        <figcaption><b>You can send replies in English too.</b> Under <b>Your own messages</b>, choose the option that sends replies in English.<span class="ex">иду топ, помогите &rarr; <b>going top, help</b><br><span lang="es">compren wards porfa</span> &rarr; <b>buy wards pls</b><br><span lang="zh-Hans">买个眼吧</span> &rarr; <b>buy wards</b></span></figcaption>
       </figure>
     </div>
     <p class="fine"><b>The same line every time:</b> what you have said once is remembered on your PC, so the same English always comes out the same, at once and at no cost - in a plain text file a friend who speaks the language can correct. How it works: the app presses a few keys for you - select, copy, close the chat, then open it, paste, Enter - only when you press Ctrl+Enter and only while Dota is the window in front. Nothing is written to the game. <a href="#catch">More in the catch.</a></p>
@@ -550,9 +544,9 @@
       <details><summary>Can I get banned?</summary><p>Dota Translator uses Valve's Game State Integration (GSI), the feed used by streaming and overlay tools. It does not read Dota's memory or inject code. It sends a translated reply into chat only when you press Ctrl+Enter.</p></details>
       <details><summary>Which is faster for incoming chat, OpenAI or Gemini?</summary><p>OpenAI’s GPT-4o mini Fast beat Gemini on 10 of 12 incoming chat requests in our November 2026 server test. Its median response time was 622 ms, compared with 877 ms for Gemini. We used sample Dota messages and measured provider responses. The time until you see a line in-game also includes the game feed and your connection.</p><p>For messages you send with Ctrl+Enter, we pair Gemini with OpenAI’s GPT-6 Luna Fast for its phrasing. In both directions, either provider can win.</p></details>
       <details><summary>Where does my chat go?</summary><p>Our server sends uncached translations to Google Gemini and OpenAI. Incoming English chat needs no translation. An English reply you choose to translate with Ctrl+Enter goes through the service. Chat text is not saved in server logs or the account database. Hero portraits are read from your Dota install or Valve's image server. <a href="privacy.html">Read the privacy details</a>.</p></details>
-      <details><summary>Can I answer them in their language?</summary><p>Yes. Type English in Dota's chat and press Ctrl+Enter instead of Enter: the chat closes at once and the line is sent in your teammates' language about a second later - the one you picked under "Your teammates write" in the settings (Russian, Spanish or Chinese), or whichever of those they turn out to be typing. A setting turns it round (their language &rarr; English). The translation is a model's, tuned for Dota chat; if somebody who speaks the language tells you a line is off, <a href="mailto:support@dotatranslator.live" rel="noopener">email support@dotatranslator.live</a> - that is how it gets better. See <a href="#back">answering</a>.</p></details>
-      <details><summary>Sometimes lines stay in Russian. Is it broken?</summary><p>If the translation service is temporarily busy, the original line stays visible and the app retries later. Check that your account has an active trial or subscription and that your internet connection works. Contact support if translation keeps failing.</p></details>
-      <details><summary>Which languages does it translate?</summary><p><b>Russian</b> is what it was built for, and what it does until told otherwise. <b>Spanish works the same way for US servers:</b> pick "Spanish" under "Your teammates write" in the settings and their Spanish is shown in English, and Ctrl+Enter sends yours in Latin American Spanish. <b>And Chinese for SEA servers:</b> pick "Chinese" there and your Chinese teammates' chat is shown in English, and Ctrl+Enter answers them in Chinese. Chinese pasted into chat anywhere else, voice lines above all, is translated out of the box. Greek, Korean, Arabic and Thai can be switched on in the settings; those are less tested.</p></details>
+      <details><summary>Can I answer them in their language?</summary><p>Yes. Set your <b>Reply language</b> in the app, type your message in Dota’s chat, and press <b>Ctrl+Enter</b> to send it translated. <a href="#back">See how replies work</a>.</p></details>
+      <details><summary>Why did a message stay in its original language?</summary><p>Short or ambiguous messages can be hard to identify. If translations stop appearing, check your internet connection and make sure your trial or subscription is active.</p></details>
+      <details><summary>Which languages does it translate?</summary><p>Dota Translator detects the language of each incoming team or all-chat message and translates it into English. Players can switch languages in the same match without changing a setting. English messages stay as they are.</p></details>
       <details><summary>Does it update itself?</summary><p>Yes. It looks for a new version when it starts and every few hours after, downloads it quietly, and installs it the next time you close the app - never in the middle of a match. The version you are running is in the tray icon's menu.</p></details>
       <details><summary>Can I check what it does?</summary><p>Installer downloads, SHA-256 fingerprints and available VirusTotal reports are on the <a href="https://github.com/sc0rebreaker/dota-translator-releases/releases" rel="noopener">public releases page</a>. The application and server source are private. <a href="#catch">See what the app does on your PC</a>.</p></details>
       <details><summary>Can I ask for a change?</summary><p>Yes. Email <a href="mailto:support@dotatranslator.live">support@dotatranslator.live</a> about a bug, a wrong translation, text in the wrong place or a language you want. You can open an email from the app's tray menu too.</p></details>
