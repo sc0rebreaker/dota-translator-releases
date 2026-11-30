@@ -120,17 +120,20 @@
   .compare:focus-within .handle::after { outline: 3px solid rgba(240, 180, 76, 0.45); }
   .caption { margin-top: 12px; color: var(--faint); font-size: 14px; text-align: center; }
   /* Language examples for the translation demo. */
-  .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+  .langs { display: grid; gap: 8px; margin-bottom: 14px; }
   .langs-l { color: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-  .seg { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--panel); }
-  .seg button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--dim); background: none; border: 0; border-radius: 8px; padding: 7px 13px; cursor: pointer; display: inline-flex; align-items: baseline; justify-content: center; gap: 6px; }
-  .seg button small { font-size: 11px; letter-spacing: 0.06em; color: var(--faint); }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--panel); }
+  .seg button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--dim); background: none; border: 0; border-radius: 8px; padding: 7px 13px; cursor: pointer; text-align: center; }
   .seg button:hover { color: var(--text); }
   .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-  .seg button[aria-pressed="true"] small { color: rgba(35, 23, 3, 0.68); }
   .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .compare .chat[data-lang] { display: none; }
-  .compare[data-lang="ru"] .chat[data-lang="ru"], .compare[data-lang="es"] .chat[data-lang="es"], .compare[data-lang="zh"] .chat[data-lang="zh"] { display: block; }
+  .compare[data-lang="ru"] .chat[data-lang="ru"],
+  .compare[data-lang="es"] .chat[data-lang="es"],
+  .compare[data-lang="zh"] .chat[data-lang="zh"],
+  .compare[data-lang="pt-BR"] .chat[data-lang="pt-BR"],
+  .compare[data-lang="uk"] .chat[data-lang="uk"],
+  .compare[data-lang="id"] .chat[data-lang="id"] { display: block; }
 
   /* sections */
   section { padding: 84px 0; }
@@ -258,9 +261,7 @@
     .shots { grid-template-columns: 1fr; }
     .shot .chat, .typing { font-size: clamp(9px, 2.6vw, 13.5px); }
     .handle::after { width: 34px; height: 34px; font-size: 16px; }
-    .langs-l { width: 100%; }
-    .seg { width: 100%; }
-    .seg button { flex: 1; padding: 7px 6px; font-size: 13.5px; gap: 5px; }
+    .seg button { padding: 8px 3px; font-size: clamp(12px, 3.6vw, 13.5px); }
   }
   @media (max-width: 700px) {
     nav .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
@@ -334,9 +335,12 @@
       <div class="langs" role="group" aria-label="Chat examples by language">
         <span class="langs-l">Example chat</span>
         <span class="seg">
-          <button type="button" data-lang="ru" aria-pressed="true">Russian <small>EU</small></button>
-          <button type="button" data-lang="es" aria-pressed="false">Spanish <small>US</small></button>
-          <button type="button" data-lang="zh" aria-pressed="false">Chinese <small>SEA</small></button>
+          <button type="button" data-lang="ru" aria-pressed="true">Russian</button>
+          <button type="button" data-lang="es" aria-pressed="false">Spanish</button>
+          <button type="button" data-lang="zh" aria-pressed="false">Chinese</button>
+          <button type="button" data-lang="pt-BR" aria-pressed="false">Portuguese</button>
+          <button type="button" data-lang="uk" aria-pressed="false">Ukrainian</button>
+          <button type="button" data-lang="id" aria-pressed="false">Indonesian</button>
         </span>
       </div>
       <div class="compare" id="compare" data-lang="ru">
@@ -360,6 +364,24 @@
             <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="zh-Hans">&nbsp;小雨:</span><span lang="zh-Hans">gg，你们打得真好</span></div>
             <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="zh-Hans">老王:</span><span lang="zh-Hans">大家集合，推中路</span></div>
             <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="zh-Hans">明明:</span><span lang="zh-Hans">买活好了吗？上高</span></div>
+          </div>
+          <div class="chat" data-lang="pt-BR">
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span lang="pt-BR">tem ward aqui</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="pt-BR">&nbsp;Bia:</span><span lang="pt-BR">espera meu ult</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="pt-BR">Caio:</span><span lang="pt-BR">vamos de smoke</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="pt-BR">Léo:</span><span lang="pt-BR">tô sem buyback agora</span></div>
+          </div>
+          <div class="chat" data-lang="uk">
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="uk">Олег:</span><span lang="uk">там стоїть вард</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="uk">&nbsp;Іра:</span><span lang="uk">почекай мій стан</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="uk">Максим:</span><span lang="uk">йдемо на Рошана</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="uk">Тарас:</span><span lang="uk">у мене нема викупу</span></div>
+          </div>
+          <div class="chat" data-lang="id">
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="id">Rizky:</span><span lang="id">ada ward di sini</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="id">&nbsp;Ayu:</span><span lang="id">tunggu ulti aku</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="id">Dimas:</span><span lang="id">ayo ambil roshan</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span lang="id">aku belum bisa buyback</span></div>
           </div>
         </div>
         <!-- with: the same, and the English above it -->
@@ -398,6 +420,39 @@
             <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="zh-Hans">老王:</span><span lang="zh-Hans">大家集合，推中路</span></div>
             <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="zh-Hans">明明:</span><span lang="zh-Hans">买活好了吗？上高</span></div>
           </div>
+          <div class="chat" data-lang="pt-BR">
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span>ward here</span><span class="o" lang="pt-BR">(tem ward aqui)</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="pt-BR">&nbsp;Bia:</span><span>wait for my ult</span><span class="o" lang="pt-BR">(espera meu ult)</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="pt-BR">Caio:</span><span>let&#x27;s smoke</span><span class="o" lang="pt-BR">(vamos de smoke)</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="pt-BR">Léo:</span><span>i have no buyback now</span><span class="o" lang="pt-BR">(tô sem buyback agora)</span></div>
+            <div class="gap"></div>
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span lang="pt-BR">tem ward aqui</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="pt-BR">&nbsp;Bia:</span><span lang="pt-BR">espera meu ult</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="pt-BR">Caio:</span><span lang="pt-BR">vamos de smoke</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="pt-BR">Léo:</span><span lang="pt-BR">tô sem buyback agora</span></div>
+          </div>
+          <div class="chat" data-lang="uk">
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="uk">Олег:</span><span>there is a ward there</span><span class="o" lang="uk">(там стоїть вард)</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="uk">&nbsp;Іра:</span><span>wait for my stun</span><span class="o" lang="uk">(почекай мій стан)</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="uk">Максим:</span><span>let&#x27;s go roshan</span><span class="o" lang="uk">(йдемо на Рошана)</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="uk">Тарас:</span><span>i have no buyback</span><span class="o" lang="uk">(у мене нема викупу)</span></div>
+            <div class="gap"></div>
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="uk">Олег:</span><span lang="uk">там стоїть вард</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="uk">&nbsp;Іра:</span><span lang="uk">почекай мій стан</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="uk">Максим:</span><span lang="uk">йдемо на Рошана</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="uk">Тарас:</span><span lang="uk">у мене нема викупу</span></div>
+          </div>
+          <div class="chat" data-lang="id">
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="id">Rizky:</span><span>ward here</span><span class="o" lang="id">(ada ward di sini)</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="id">&nbsp;Ayu:</span><span>wait for my ult</span><span class="o" lang="id">(tunggu ulti aku)</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="id">Dimas:</span><span>let&#x27;s take roshan</span><span class="o" lang="id">(ayo ambil roshan)</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span>i can&#x27;t buyback yet</span><span class="o" lang="id">(aku belum bisa buyback)</span></div>
+            <div class="gap"></div>
+            <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="id">Rizky:</span><span lang="id">ada ward di sini</span></div>
+            <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="id">&nbsp;Ayu:</span><span lang="id">tunggu ulti aku</span></div>
+            <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="id">Dimas:</span><span lang="id">ayo ambil roshan</span></div>
+            <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span lang="id">aku belum bisa buyback</span></div>
+          </div>
         </div>
         <span class="tagline l">Without</span>
         <span class="tagline r">With<span class="long"> Dota Translator</span></span>
@@ -429,7 +484,7 @@
           if (first && first !== tabs[0]) pick(first);
         }
       </script>
-      <p class="caption">Pick an example and drag the handle to see the automatic English translation.</p>
+      <p class="caption">Drag the handle to see the English translation. These are just a few examples.</p>
     </div>
   </div>
 </header>
