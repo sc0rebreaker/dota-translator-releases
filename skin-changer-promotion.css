@@ -89,8 +89,8 @@
   .skin-cta:hover img { animation: none; transform: translateY(-50%); }
 }
 
-/* Set this query to "not all" to restore every Skin Changer placement. */
-@media all {
+/* Use "all" to hide the placements and "not all" to show them. */
+@media not all {
   [data-skin-promotion] .skin-nav,
   [data-skin-promotion] [data-product="skin-changer"],
   [data-skin-promotion] .skin-promotion-copy {
