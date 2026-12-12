@@ -1,0 +1,4 @@
+.phone-handoff{max-width:440px;margin-top:28px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:rgba(240,180,76,.08)}
+.phone-handoff strong{font-size:17px}
+.phone-handoff p{margin:6px 0 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.phone-handoff .btn{min-height:44px;margin:12px 8px 0 0;color:inherit;background:transparent;font-family:inherit;cursor:pointer}

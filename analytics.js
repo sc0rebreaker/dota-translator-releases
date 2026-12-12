@@ -94,6 +94,9 @@
     }
   });
 
+  // Phone visitors sending the link to their PC. gtag() does nothing without consent.
+  window.addEventListener('dt-phone-handoff', function (e) { gtag('event', 'phone_handoff', { action: e.detail, page: location.pathname }); });
+
   // What a page view cannot say: did anybody press the button? The
   // download is a link to GitHub, so without this it leaves no trace.
   document.addEventListener('click', function (e) {
