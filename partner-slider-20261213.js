@@ -31,7 +31,7 @@
       if (!t0) t0 = t;
       if (moved) return;
       const s = (t - t0) / 1000;
-      const v = 14 + 12 * Math.sin(s * 0.7); // further left than on the home page, so the English stays readable
+      const v = 34 + 30 * Math.sin(s * 0.9);
       range.value = v; set(v);
       requestAnimationFrame(sway);
     };
