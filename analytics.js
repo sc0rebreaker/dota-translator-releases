@@ -102,7 +102,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
-    var href = a.getAttribute('href');
+    // partner-link.js adds the creator's name to links on this site.
+    var href = a.getAttribute('href').replace(/[?&]from=\w+/, '').replace(/^\/(?=(key|download|install)\.html$)/, '');
     if (a.classList.contains('skin-nav') || a.getAttribute('data-product') === 'skin-changer') gtag('event', 'skin_changer_click', { page: location.pathname, placement: a.classList.contains('related-card') ? 'more' : 'navigation' });
     if (a.classList.contains('related-card')) gtag('event', 'related_product_click', { page: location.pathname, product: a.getAttribute('data-product'), placement: 'more' });
     var where = location.pathname.split('/').pop() || 'index.html';

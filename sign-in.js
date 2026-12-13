@@ -4,6 +4,9 @@
   history.replaceState(null, '', location.pathname);
   var API = 'https://api.dotatranslator.live/translator';
   var button = document.getElementById('signin'), state = document.getElementById('state');
+  // The creator this browser was allowed to remember (partner-link.js). Sent once, with the confirmation.
+  var partner = '';
+  try { var kept = JSON.parse(localStorage.getItem('dt_partner')); if (kept && kept.until > Date.now() && /^[a-z0-9][a-z0-9_]{2,24}$/.test(kept.name)) partner = kept.name; } catch (_) {}
   var analyticsReady = null, completedSignup = '';
   function loadMeasurement() {
     if (analyticsReady) return;
@@ -25,6 +28,7 @@
       try {
         var result = await call('/v1/auth/link-result', { receipt: receipt });
         if (result.completed) {
+          try { localStorage.removeItem('dt_partner'); } catch (_) {}
           state.textContent = 'Signed in. Return to Dota Translator. You can close this page.';
           if (result.conversionId) {
             completedSignup = result.conversionId;
@@ -45,10 +49,15 @@
     loadMeasurement();
     return;
   }
+  if (partner) {
+    var note = document.createElement('p');
+    note.textContent = 'You came here from ' + partner + '. We note that with your account, so that they earn part of what you pay. Your price stays the same.';
+    button.after(note);
+  }
   button.addEventListener('click', async function () {
     button.disabled = true; state.textContent = 'Confirming sign-in...';
     try {
-      var result = await call('/v1/auth/approve-link', { token: token, reportResult: true });
+      var result = await call('/v1/auth/approve-link', Object.assign({ token: token, reportResult: true }, partner ? { partner: partner } : {}));
       if (!result.approved) throw Error('Could not confirm sign-in. Request a new email in the app.');
       token = '';
       try { sessionStorage.setItem('dt_link_confirmed', String(Date.now())); } catch (_) {}

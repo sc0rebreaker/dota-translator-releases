@@ -3,7 +3,12 @@
   // This app only runs on Windows. A phone or tablet visitor gets a way to send
   // the page to their own PC. Nothing is collected here and no email is asked for:
   // sharing uses the phone's own share menu. The #from-phone mark carries no ID.
-  const LINK = 'https://dotatranslator.live/download.html#from-phone';
+  // A creator's name goes along, if the visitor came through a creator's link (partner-link.js).
+  const link = () => {
+    let from = new URLSearchParams(location.search).get('from') || '';
+    if (!from) try { const v = JSON.parse(localStorage.getItem('dt_partner')); if (v.until > Date.now()) from = v.name; } catch {}
+    return 'https://dotatranslator.live/download.html' + (/^[a-z0-9][a-z0-9_]{2,24}$/.test(from) ? '?from=' + from : '') + '#from-phone';
+  };
   const TEXT = {
     en: {title: 'On your phone?', body: 'This app needs a Windows PC. Send yourself the link and open it there.',
       share: 'Send the link', copy: 'Copy the link', copied: 'Link copied.', failed: 'Copy this address:'},
@@ -41,11 +46,11 @@
   const button = (text, run) => { const b = add('button', text); b.type = 'button'; b.className = 'btn'; b.addEventListener('click', run); };
   if (navigator.share) button(t.share, async () => {
     // Closing the share menu is not an error and is not counted.
-    try { await navigator.share({title: document.title, url: LINK}); report('shared'); } catch {}
+    try { await navigator.share({title: document.title, url: link()}); report('shared'); } catch {}
   });
   button(t.copy, async () => {
-    try { await navigator.clipboard.writeText(LINK); status.textContent = t.copied; report('copied'); }
-    catch { status.textContent = t.failed + ' ' + LINK; }
+    try { await navigator.clipboard.writeText(link()); status.textContent = t.copied; report('copied'); }
+    catch { status.textContent = t.failed + ' ' + link(); }
   });
   box.append(status);
   cta.before(box);
