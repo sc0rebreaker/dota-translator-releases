@@ -90,7 +90,7 @@
 }
 
 /* Use "all" to hide the placements and "not all" to show them. */
-@media not all {
+@media all {
   [data-skin-promotion] .skin-nav,
   [data-skin-promotion] [data-product="skin-changer"],
   [data-skin-promotion] .skin-promotion-copy {
