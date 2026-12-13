@@ -7,13 +7,6 @@
 .partner .price{margin:18px 0 0;color:var(--dim)}
 .partner .price b{color:var(--text)}
 .partner .shot{margin:0;min-width:0}
-.partner .screen{border:1px solid var(--line);border-radius:14px;padding:22px 24px 24px;background:radial-gradient(60% 60% at 80% 10%,#5f8a4a66,transparent 70%),linear-gradient(160deg,#24351f,#12201a)}
-.partner .tag{margin:0 0 8px;font-size:14px;font-weight:600;color:#c3ccc4}
-.partner .tag.on{color:var(--accent)}
-.partner .lines{list-style:none;margin:0 0 24px;padding:0;font-size:clamp(17px,1.9vw,22px);font-weight:700;line-height:1.5;text-shadow:0 1px 2px #000}
-.partner .lines li{margin:0;padding:0}
-.partner .lines.was{margin:0;font-size:clamp(15px,1.4vw,17px);font-weight:500;color:#dbe2dc}
-.partner .who.a{color:#f08cf0}.partner .who.b{color:#f3f00b}.partner .who.c{color:#ff9a4d}
 .partner figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
 .partner .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:32px 0;border-top:1px solid var(--line)}
 .partner .facts h2{font-size:22px;margin:0 0 8px}

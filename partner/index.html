@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/guides-20261017.css">
 <link rel="stylesheet" href="/phone-handoff-20261213.css">
 <link rel="stylesheet" href="/partner-20261213.css">
+<link rel="stylesheet" href="/partner-slider-20261213.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dota Translator">
 <meta property="og:title" content="Every teammate, in English">
@@ -23,6 +24,7 @@
 <meta property="og:image" content="https://dotatranslator.live/logo-512.webp">
 <meta name="twitter:card" content="summary">
 <script src="/analytics.js?v=20261213-phone" defer></script>
+<script src="/partner-slider-20261213.js" defer></script>
 </head>
 <body class="partner">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -38,21 +40,36 @@
 <p class="lead">Dota Translator shows what they wrote in English, above the game chat, while you play. The language is detected automatically.</p>
 </div>
 <figure class="shot">
-<div class="screen">
-<p class="tag on">With Dota Translator</p>
-<ul class="lines">
-<li><span class="who a" lang="uk">Іра:</span> wait until I stun them</li>
-<li><span class="who b" lang="es">Diego:</span> group up, push mid</li>
-<li><span class="who c" lang="pt-BR">Rafa:</span> there is a ward here</li>
-</ul>
-<p class="tag">What they typed</p>
-<ul class="lines was">
-<li lang="uk"><span class="who a">Іра:</span> зачекай, поки я оглушу їх</li>
-<li lang="es"><span class="who b">Diego:</span> juntense todos, pusheamos mid</li>
-<li lang="pt-BR"><span class="who c">Rafa:</span> tem uma ward aqui</li>
-</ul>
+<div class="compare" id="compare">
+<div class="scene">
+<div class="hud"></div>
+<div class="chat">
+  <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span lang="pt-BR">tem uma ward aqui</span></div>
+  <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="uk">&nbsp;Іра:</span><span lang="uk">зачекай, поки я оглушу їх</span></div>
+  <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="es">Diego:</span><span lang="es">juntense todos, pusheamos mid</span></div>
+  <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span lang="id">aku belum bisa buyback</span></div>
 </div>
-<figcaption>An illustration with example messages, not a real match.</figcaption>
+</div>
+<div class="scene with">
+<div class="hud"></div>
+<div class="chat">
+  <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span>there is a ward here</span><span class="o" lang="pt-BR">(tem uma ward aqui)</span></div>
+  <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="uk">&nbsp;Іра:</span><span>wait until I stun them</span><span class="o" lang="uk">(зачекай, поки я оглушу їх)</span></div>
+  <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="es">Diego:</span><span>group up, push mid</span><span class="o" lang="es">(juntense todos, pusheamos mid)</span></div>
+  <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span>I can&#x27;t buyback yet</span><span class="o" lang="id">(aku belum bisa buyback)</span></div>
+  <div class="gap"></div>
+  <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span lang="pt-BR">tem uma ward aqui</span></div>
+  <div class="row"><span class="face f2" data-player="2"></span><span class="c2" lang="uk">&nbsp;Іра:</span><span lang="uk">зачекай, поки я оглушу їх</span></div>
+  <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="es">Diego:</span><span lang="es">juntense todos, pusheamos mid</span></div>
+  <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span lang="id">aku belum bisa buyback</span></div>
+</div>
+</div>
+<span class="tagline l">Without</span>
+<span class="tagline r">With<span class="long"> Dota Translator</span></span>
+<div class="handle" aria-hidden="true"></div>
+<input type="range" min="0" max="100" value="14" aria-label="Drag to compare the chat without and with the translator">
+</div>
+<figcaption>Drag to compare. Example messages, not a real match.</figcaption>
 </figure>
 <div class="act">
 <script src="/phone-handoff-20261213.js?v=2"></script>
