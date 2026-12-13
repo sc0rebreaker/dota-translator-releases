@@ -10,7 +10,12 @@
     ru: {title: 'Вы с телефона?', body: 'Приложению нужен компьютер с Windows. Отправьте ссылку себе и откройте её там.',
       share: 'Отправить ссылку', copy: 'Скопировать ссылку', copied: 'Ссылка скопирована.', failed: 'Скопируйте этот адрес:'},
   };
-  const report = (action) => window.dispatchEvent(new CustomEvent('dt-phone-handoff', {detail: action}));
+  // This file runs while the page is still being read, right above the buttons, so the
+  // box is there before the rest is drawn and nothing jumps. The listener loads later.
+  const report = (action) => {
+    const send = () => window.dispatchEvent(new CustomEvent('dt-phone-handoff', {detail: action}));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', send, {once: true}); else send();
+  };
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     navigator.userAgentData?.mobile === true ||
     // iPadOS calls itself a Mac. A Windows laptop with a touch screen is not matched.
@@ -19,7 +24,7 @@
     if (location.hash === '#from-phone') report('opened_on_pc');
     return;
   }
-  const cta = document.querySelector('.cta, main > .end');
+  const cta = document.querySelector('.cta, main > .end') || document.currentScript?.closest?.('body') && document.currentScript;
   if (!cta) return;
   const t = TEXT[document.documentElement.lang] || TEXT.en;
   const box = document.createElement('div');
