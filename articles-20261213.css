@@ -1,0 +1,7 @@
+.table-wrap{overflow-x:auto;margin:18px 0 24px}
+.guide-content table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.guide-content th,.guide-content td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.guide-content th{color:var(--dim);font-size:13px;font-weight:600}
+.guide-content td:first-child{font-weight:600}
+.guide-content .fine{color:var(--dim);font-size:15px}
+.phone-handoff .btn{border:1px solid var(--accent);border-radius:10px;padding:9px 16px;font-size:15px;font-weight:600}
