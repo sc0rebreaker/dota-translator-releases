@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d10; --panel: #11161b; --line: rgba(200, 215, 230, 0.10); --line-strong: rgba(200, 215, 230, 0.22);
+    --text: #f4f6f8; --dim: rgba(244, 246, 248, 0.68); --faint: #8b95a3;
+    --accent: #f0b44c; --accent-ink: #231703; --good: #7bd88f; --warn: #e58b6b;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter', system-ui, 'Segoe UI', sans-serif; --mono: ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(900px 480px at 78% -8%, rgba(240, 180, 76, 0.10), transparent 60%), var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 21px; text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .brand b { color: var(--accent); font-weight: 500; font-style: italic; }
+  nav a.link { color: var(--dim); text-decoration: none; font-size: 15px; }
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; border-radius: 12px; padding: 15px 22px; font-weight: 600; font-size: 17px; text-decoration: none; border: 1px solid var(--line-strong); }
+  .btn.solid { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(38px, 6vw, 64px); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  h1 span, h2 span { color: var(--accent); font-style: italic; }
+  .hero { padding: 64px 0 40px; }
+  .sub { color: var(--dim); font-size: 19px; margin-top: 20px; max-width: 640px; }
+  .sub b { color: var(--text); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .needs { margin-top: 14px; color: var(--faint); font-size: 15px; }
+  .demo { margin-top: 40px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); overflow: hidden; }
+  .demo .bar { padding: 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+  .demo .row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .demo .row:last-child { border-bottom: 0; }
+  .demo .typed { color: var(--text); }
+  .demo .keys { display: flex; gap: 4px; }
+  .demo kbd { font-family: var(--mono); font-size: 12px; font-weight: 700; background: var(--accent); color: var(--accent-ink); border-radius: 5px; padding: 3px 8px; }
+  .demo .out { color: var(--good); }
+  section { padding: 56px 0; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; counter-reset: s; }
+  .step { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--panel); }
+  .step::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 12px; }
+  .step h3 { font-size: 17px; }
+  .step p { color: var(--dim); font-size: 15.5px; margin-top: 6px; }
+  .step code { font-family: var(--mono); font-size: 0.9em; background: rgba(255, 255, 255, 0.07); padding: 2px 6px; border-radius: 5px; }
+  .catch { border: 1px solid rgba(229, 139, 107, 0.35); background: linear-gradient(rgba(229, 139, 107, 0.07), transparent); border-radius: 18px; padding: 34px; }
+  .catch h2 span { color: var(--warn); }
+  .catch ul { list-style: none; margin-top: 20px; display: grid; gap: 12px; }
+  .catch li { padding-left: 24px; position: relative; color: var(--dim); }
+  .catch li::before { content: ''; position: absolute; left: 4px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+  .catch li b { color: var(--text); }
+  .catch a { color: var(--accent); }
+  .catch .bottom { margin-top: 20px; font-weight: 600; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--faint); font-size: 13.5px; }
+  footer a { color: inherit; }
+  @media (max-width: 760px) {
+    .hero { padding-top: 40px; }
+    .steps { grid-template-columns: 1fr; }
+    .demo .row { grid-template-columns: 1fr; gap: 6px; }
+    .btn { width: 100%; justify-content: center; }
+    .catch { padding: 24px 20px; }
+  }
+  .words { width: 100%; border-collapse: collapse; margin-top: 24px; background: var(--panel); border: 1px solid var(--line); }
+  .words th, .words td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  .words th { color: var(--faint); font-size: 14px; font-weight: 600; }
+  .note { margin-top: 16px; color: var(--dim); max-width: 700px; }
+  .note a, .needs a { color: var(--accent); }
+  .demo .row.in { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 760px) { .demo .row.in { grid-template-columns: 1fr; } .words th, .words td { padding: 9px 10px; } }
+</style>
+<script src="/analytics.js?v=20261213-phone" defer></script>
+<link rel="stylesheet" href="/phone-handoff-20261213.css">
+<title>Traductor de chat para Dota 2 | Dota Translator</title>
+<meta name="description" content="Entiende a tu equipo en Dota 2: el chat en ruso, portugués o chino aparece en inglés. Y lo que escribes en español sale en inglés. Para Windows, 3 días gratis.">
+<link rel="canonical" href="https://dotatranslator.live/es/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dota Translator">
+<meta property="og:title" content="Traductor de chat para Dota 2 | Dota Translator">
+<meta property="og:description" content="Entiende a tu equipo en Dota 2: el chat en ruso, portugués o chino aparece en inglés. Y lo que escribes en español sale en inglés. Para Windows, 3 días gratis.">
+<meta property="og:url" content="https://dotatranslator.live/es/">
+<meta property="og:image" content="https://dotatranslator.live/logo-512.webp">
+<meta property="og:image:alt" content="Dota Translator logo">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://dotatranslator.live/">
+<link rel="alternate" hreflang="ru" href="https://dotatranslator.live/ru/">
+<link rel="alternate" hreflang="es" href="https://dotatranslator.live/es/">
+<link rel="alternate" hreflang="de" href="https://dotatranslator.live/de/">
+<link rel="alternate" hreflang="x-default" href="https://dotatranslator.live/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dotatranslator.live/#website", "url": "https://dotatranslator.live/", "name": "Dota Translator", "inLanguage": ["en", "ru", "es", "de"]}, {"@type": "WebPage", "@id": "https://dotatranslator.live/es/#webpage", "url": "https://dotatranslator.live/es/", "name": "Traductor de chat para Dota 2 | Dota Translator", "description": "Entiende a tu equipo en Dota 2: el chat en ruso, portugués o chino aparece en inglés. Y lo que escribes en español sale en inglés. Para Windows, 3 días gratis.", "inLanguage": "es", "isPartOf": {"@id": "https://dotatranslator.live/#website"}}]}</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/es/"><img src="/logo-64.webp" width="30" height="30" alt=""><span>Dota <b>Translator</b></span></a>
+    <a class="link" href="/" hreflang="en" lang="en">English</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Traductor de chat<br><span>para Dota 2.</span></h1>
+    <p class="sub">Tu equipo escribe en ruso, portugués o chino, y tú lo lees en inglés, encima del chat del juego. La app reconoce sola el idioma de cada mensaje. Y si escribes en español y pulsas <b>Ctrl+Enter</b>, tu equipo lo lee en inglés.</p>
+    <script src="/phone-handoff-20261213.js?v=3"></script><div class="cta">
+      <a class="btn solid" href="/download.html">Descargar para Windows</a>
+    </div>
+    <p class="needs">3 días gratis, sin tarjeta. Después, 2,50 euros al mes, con renovación hasta que canceles. La app y la página de descarga están en inglés.</p>
+
+    <div class="demo">
+      <div class="bar">mensajes de ejemplo, traducidos por la app</div>
+      <div class="row in"><span class="typed" lang="ru">го рошан после драки</span><span class="out" lang="en">rosh after fight</span></div>
+      <div class="row in"><span class="typed" lang="ru">у него бкб, не лезь</span><span class="out" lang="en">he has bkb, don’t go in</span></div>
+      <div class="row in"><span class="typed" lang="ru">собираемся все, пушим мид</span><span class="out" lang="en">group up everyone, push mid</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo <span>empezar</span></h2>
+    <div class="steps">
+      <div class="step"><h3>Pon Dota en ventana</h3><p>En los ajustes de vídeo de Dota, elige <b>Borderless Window</b> o <b>Windowed</b>. En pantalla completa exclusiva no se ve nada encima del juego.</p></div>
+      <div class="step"><h3>Instala y entra</h3><p>Descarga el instalador, escribe tu correo y pon el código de seis cifras que te llega. Ahí empiezan los 3 días gratis.</p></div>
+      <div class="step"><h3>Reinicia Dota una vez</h3><p>Así el juego activa el canal de chat que usa la app.</p></div>
+      <div class="step"><h3>Elige español para tus mensajes</h3><p>Abre los ajustes con el icono que está junto al reloj. En <b>Reply language</b> marca <b>Spanish</b>, y en <b>Your own messages</b> marca <b>Spanish &rarr; English</b>. Para leer a los demás no hay que elegir nada.</p></div>
+      <div class="step"><h3>Juega</h3><p>Escribe en el chat de siempre. <b>Ctrl+Enter</b> envía la traducción. Enter solo envía lo que escribiste, sin cambios.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Palabras rusas <span>que verás</span></h2>
+    <table class="words"><thead><tr><th scope="col">En el chat</th><th scope="col">Qué significa en Dota</th></tr></thead><tbody>
+<tr><td lang="ru">пачка</td><td>jugadores que entraron juntos, una party</td></tr>
+<tr><td lang="ru">дед</td><td>Sniper (literalmente, abuelo)</td></tr>
+<tr><td lang="ru">кура</td><td>el courier (literalmente, gallina)</td></tr>
+<tr><td lang="ru">рак</td><td>un insulto: mal jugador (literalmente, cangrejo)</td></tr>
+<tr><td lang="ru">го</td><td>vamos</td></tr>
+<tr><td lang="ru">сс</td><td>falta un enemigo en la línea</td></tr>
+<tr><td lang="ru">бкб</td><td>Black King Bar</td></tr>
+<tr><td lang="ru">хг</td><td>la base enemiga, en lo alto</td></tr>
+<tr><td lang="ru">не лезь</td><td>no te metas</td></tr>
+<tr><td lang="ru">помогите</td><td>ayuda</td></tr>
+</tbody></table>
+    <p class="note">Un traductor normal suele dar el significado literal. Tienes 43 palabras explicadas, en inglés, en nuestra <a href="/guides/russian-dota-2-chat/">guía del chat ruso</a>.</p>
+  </div>
+</section>
+
+<section id="catch">
+  <div class="wrap">
+    <div class="catch">
+      <h2>Lo que <span>debes saber</span></h2>
+      <ul>
+        <li><b>Los mensajes de los demás salen en inglés, no en español.</b> Si no lees nada de inglés, esta app todavía no es para ti.</li>
+        <li><b>Solo texto.</b> No traduce la voz. Un mensaje muy corto puede quedarse como estaba.</li>
+        <li><b>Valve no ha revisado ni aprobado la app.</b> Recibe el chat por Game State Integration, una función de Valve para overlays, y no lee la memoria de Dota. La usas bajo tu responsabilidad.</li>
+        <li><b>Pulsa teclas por ti.</b> Al usar Ctrl+Enter, la app copia tu texto, pega la traducción y pulsa Enter. Solo lo hace cuando tú pulsas esas teclas.</li>
+        <li><b>A dónde va el texto.</b> Nuestro servidor envía los mensajes a OpenAI para traducirlos. El texto del chat no se guarda en los registros del servidor ni en la base de cuentas. <a href="/privacy.html">Privacidad (en inglés)</a>.</li>
+        <li><b>También puedes pagar una sola vez,</b> sin renovación: 1,25 euros por 7 días, 1,75 euros por 14 días, 7 euros por 3 meses o 50 euros para siempre.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Proyecto de fans, sin relación con Valve. Dota 2 es una marca de Valve Corporation. <a class="link" href="/" hreflang="en" lang="en">English</a> <a class="link" href="/ru/" hreflang="ru" lang="ru">Русский</a> <a class="link" href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/privacy.html">Privacidad</a></p>
+    <p>Ningún hablante nativo ha revisado todavía esta página. ¿Ves un error? Escríbenos a <a href="mailto:support@dotatranslator.live">support@dotatranslator.live</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

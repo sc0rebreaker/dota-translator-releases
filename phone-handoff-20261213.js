@@ -9,6 +9,10 @@
       share: 'Send the link', copy: 'Copy the link', copied: 'Link copied.', failed: 'Copy this address:'},
     ru: {title: 'Вы с телефона?', body: 'Приложению нужен компьютер с Windows. Отправьте ссылку себе и откройте её там.',
       share: 'Отправить ссылку', copy: 'Скопировать ссылку', copied: 'Ссылка скопирована.', failed: 'Скопируйте этот адрес:'},
+    es: {title: '¿Estás en el móvil?', body: 'La app necesita un PC con Windows. Envíate el enlace y ábrelo allí.',
+      share: 'Enviar el enlace', copy: 'Copiar el enlace', copied: 'Enlace copiado.', failed: 'Copia esta dirección:'},
+    de: {title: 'Am Handy?', body: 'Die App braucht einen Windows-PC. Schick dir den Link und öffne ihn dort.',
+      share: 'Link senden', copy: 'Link kopieren', copied: 'Link kopiert.', failed: 'Kopiere diese Adresse:'},
   };
   // This file runs while the page is still being read, right above the buttons, so the
   // box is there before the rest is drawn and nothing jumps. The listener loads later.
