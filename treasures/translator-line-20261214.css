@@ -1,0 +1,12 @@
+/* One line about the app above the simulator. Hidden while a treasure is open, so the opening keeps the whole window. */
+.translator-line{display:flex;align-items:center;justify-content:center;gap:10px 22px;padding:10px 24px;background:#11161b;border-bottom:1px solid #33434a;color:#c6cbd2;font:15px/1.5 Inter,system-ui,sans-serif}
+.translator-line p{margin:0}
+.translator-line b{color:#f4f6f8}
+.translator-example{margin:0 8px;padding:2px 9px;border-radius:6px;background:#0a0d10;white-space:nowrap}
+.translator-example b{color:#7bd88f}
+.translator-line .translator-line-link{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid #f0b44c;border-radius:9px;background:none;box-shadow:none;animation:none;color:#ffd48a;font:700 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.translator-line .translator-line-link:hover{background:rgba(240,180,76,.16)}
+.translator-line .translator-line-link:focus-visible{outline:2px solid #f0b44c;outline-offset:3px}
+body:has(.detail-view) .translator-line{display:none}
+/* Phones cannot install the app: a short line with a plain link, so the treasures stay near the top. */
+@media(max-width:700px){.translator-line{display:block;padding:9px 18px;font-size:14px}.translator-line p{display:inline}.translator-line .translator-example{display:none}.translator-line .translator-line-link{display:inline;padding:6px 0;border:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}}
