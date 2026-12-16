@@ -194,7 +194,7 @@
   fetch("https://api.github.com/repos/sc0rebreaker/dota-translator-releases/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
     if (!rel || !rel.tag_name) return;
     var el = document.getElementById("latest");
-    el.textContent = "Последняя версия: " + rel.tag_name.replace(/^v/, "") + ", вышла " + new Date(rel.published_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) + ". Установленное приложение показывает версию в настройках и на значке в трее и обновляется само.";
+    el.textContent = "Последняя версия: " + rel.tag_name.replace(/^v/, "") + ", вышла " + new Date(rel.published_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) + " Установленное приложение показывает версию в настройках и на значке в трее и обновляется само.";
     el.hidden = false;
     // The fingerprint and the antivirus report are in the release's own
     // notes, written by the build. Shown only if they are really there.
