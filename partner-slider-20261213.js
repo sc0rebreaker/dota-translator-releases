@@ -30,6 +30,7 @@
   const sync = () => { if (!moved) range.value = at; };
   range.addEventListener('focus', sync);
   range.addEventListener('pointerdown', sync);
+  range.addEventListener('keydown', sync);
   set(range.value);
 
   // A hero for each of the four players, different on every visit, and
