@@ -89,7 +89,7 @@
   .proofline b { color: var(--text); font-weight: 600; white-space: nowrap; }
 
   /* the slider: one scene, drawn twice, the top one clipped at the handle */
-  .compare { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); aspect-ratio: 16 / 10; user-select: none; touch-action: pan-y; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); --at: 34%; }
+  .compare { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); aspect-ratio: 16 / 10; user-select: none; touch-action: pan-y; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
   .scene { position: absolute; inset: 0;
     background:
       radial-gradient(60% 50% at 70% 30%, rgba(122, 170, 90, 0.55), transparent 70%),
@@ -97,7 +97,8 @@
       linear-gradient(115deg, transparent 42%, rgba(120, 190, 215, 0.35) 47%, rgba(120, 190, 215, 0.35) 53%, transparent 58%),
       linear-gradient(160deg, #24351f, #182a1d 55%, #12201a); }
   .scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55)); }
-  .scene.with { clip-path: inset(0 0 0 var(--at)); }
+  .reveal { position: absolute; inset: 0; overflow: hidden; transform: translateX(34%); will-change: transform; }
+  .reveal > .scene { transform: translateX(-34%); will-change: transform; }
   .tagline { position: absolute; top: 14px; z-index: 3; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 9px; border-radius: 7px; background: rgba(0, 0, 0, 0.55); color: var(--dim); }
   .tagline.l { left: 14px; }
   .tagline.r { right: 14px; color: var(--accent); }
@@ -114,8 +115,9 @@
   .c0 { color: #3375FF; } .c2 { color: #d64fd6; } .c3 { color: #F3F00B; } .c4 { color: #FF6B00; }
   .f0 { background: linear-gradient(135deg, #2b5fd0, #7fb2ff); } .f2 { background: linear-gradient(135deg, #7a1f7a, #e27be2); }
   .f3 { background: linear-gradient(135deg, #8a8606, #f3f00b); } .f4 { background: linear-gradient(135deg, #a13f00, #ffa45e); }
-  .handle { position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; background: var(--accent); z-index: 4; transform: translateX(-1px); }
-  .handle::after { content: '\2194'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 19px; font-weight: 700; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5); }
+  .handle { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; z-index: 4; pointer-events: none; transform: translateX(34%); will-change: transform; }
+  .handle::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--accent); }
+  .handle::after { content: '\2194'; position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 19px; font-weight: 700; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5); }
   .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0; }
   .compare:focus-within .handle::after { outline: 3px solid rgba(240, 180, 76, 0.45); }
   .caption { margin-top: 12px; color: var(--faint); font-size: 14px; text-align: center; }
@@ -398,7 +400,7 @@
           </div>
         </div>
         <!-- with: the same, and the English above it -->
-        <div class="scene with">
+        <div class="reveal"><div class="scene with">
           <div class="hud"></div>
           <div class="chat" data-lang="mixed">
             <div class="row"><span class="face f4" data-player="4"></span><span>[Allies]</span><span class="c4" lang="pt-BR">Rafa:</span><span>there is a ward here</span><span class="o" lang="pt-BR">(tem uma ward aqui)</span></div>
@@ -477,7 +479,7 @@
             <div class="row"><span class="face f3" data-player="3"></span><span>[Allies]</span><span class="c3" lang="id">Dimas:</span><span lang="id">ayo ambil roshan</span></div>
             <div class="row"><span class="face f0" data-player="0"></span><span>[Allies]</span><span class="c0" lang="id">Bima:</span><span lang="id">aku belum bisa buyback</span></div>
           </div>
-        </div>
+        </div></div>
         <span class="tagline l">Without</span>
         <span class="tagline r">With<span class="long"> Dota Translator</span></span>
         <div class="handle" aria-hidden="true"></div>
@@ -673,8 +675,33 @@
   // and keyboard-operable without any of that being written here.
   const box = document.getElementById('compare');
   const range = box.querySelector('input');
-  const set = (v) => box.style.setProperty('--at', v + '%');
-  range.addEventListener('input', () => { moved = true; set(range.value); });
+  // Moving the handle only moves layers the browser has already drawn
+  // (transforms), so the text is never painted again while it slides.
+  // The "with" scene sits in a box that is shifted right by the handle's
+  // position and shifted back by the same amount inside it.
+  const reveal = box.querySelector('.reveal');
+  const inner = reveal.firstElementChild;
+  const handle = box.querySelector('.handle');
+  let at = +range.value;
+  const set = (v) => {
+    at = +v;
+    reveal.style.transform = 'translateX(' + at + '%)';
+    inner.style.transform = 'translateX(' + (-at) + '%)';
+    handle.style.transform = 'translateX(' + at + '%)';
+  };
+  // Many input events can come in one frame: apply only the last.
+  let queued = false;
+  range.addEventListener('input', () => {
+    moved = true;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; set(range.value); });
+  });
+  // The sway does not move the input itself (that costs a layout every
+  // frame); it is put where the handle is just before somebody uses it.
+  const sync = () => { if (!moved) range.value = at; };
+  range.addEventListener('focus', sync);
+  range.addEventListener('pointerdown', sync);
   set(range.value);
 
   // A hero for each of the four players, different on every visit, and
@@ -694,18 +721,22 @@
 
   // Until somebody touches it, it keeps swaying to say that it moves (the
   // user, 2026-09-22: it used to stop after a few seconds).
+  // It rests while it is scrolled out of view.
   let moved = false;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let t0 = 0;
+    let t0 = 0, seen = true, running = false;
     const sway = (t) => {
       if (!t0) t0 = t;
-      if (moved) return;
+      if (moved || !seen) { running = false; return; }
       const s = (t - t0) / 1000;
-      const v = 34 + 30 * Math.sin(s * 0.9);
-      range.value = v; set(v);
+      set(34 + 30 * Math.sin(s * 0.9));
       requestAnimationFrame(sway);
     };
-    setTimeout(() => requestAnimationFrame(sway), 900);
+    const start = () => { if (!running && !moved && seen) { running = true; requestAnimationFrame(sway); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; start(); }).observe(box);
+    }
+    setTimeout(start, 900);
   }
 </script>
 </body>
